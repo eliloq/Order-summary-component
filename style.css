@@ -1,3 +1,4 @@
+/* styles */
 @font-face {
   font-family: "Red Hat Display";
   src: url(./font/Outfit-Medium.ttf);
@@ -9,14 +10,16 @@
 body {
   background-color: hsl(225, 100%, 94%);
   font-family: "Red Hat Display";
-  background-image: url(./images/pattern-background-desktop.svg);
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
 /* mobile */
 @media screen and (max-width: 375px) {
+  body {
+    background-image: url(./images/pattern-background-mobile.svg);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
   div.box {
     width: 200px;
     height: auto;
@@ -135,6 +138,12 @@ body {
 }
 /* desktop */
 @media screen and (min-width: 375px) and (max-width: 1440px) {
+  body {
+    background-image: url(./images/pattern-background-desktop.svg);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
   div.box {
     width: 225px;
     height: auto;
