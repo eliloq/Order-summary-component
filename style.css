@@ -1,18 +1,22 @@
-/* styles */
 @font-face {
   font-family: "Red Hat Display";
   src: url(./font/Outfit-Medium.ttf);
 }
+
 * {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 16px;
 }
 body {
   background-color: hsl(225, 100%, 94%);
   font-family: "Red Hat Display";
 }
 
-/* mobile */
+/* Mobile Styles */
 @media screen and (max-width: 375px) {
   body {
     background-image: url(./images/pattern-background-mobile.svg);
@@ -20,244 +24,266 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
   }
-  div.box {
-    width: 200px;
-    height: auto;
+
+  .box {
+    width: 85%; /* 85% of parent width */
+    max-width: 300px;
     background-color: white;
-    border-radius: 10px;
+    border-radius: 15px;
     display: flex;
-    flex-flow: column nowrap;
-    justify-content: start;
+    flex-direction: column;
     align-items: center;
-    gap: 15px;
+    gap: 1rem; /* 16px */
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 5px 5px 15px hsla(224, 23%, 55%, 0.315);
+    box-shadow: 0 10px 30px hsla(224, 23%, 55%, 0.2);
+    overflow: hidden;
   }
-  div.box > img {
+
+  .box > img {
     width: 100%;
-    border-radius: 10px 10px 0 0;
   }
-  div.box > h1 {
-    width: 85%;
+
+  .box > h1 {
+    width: 85%; /* 85% of parent width */
     text-align: center;
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    font-size: 1.25rem; /* 20px */
+    margin-top: 1rem; /* 16px */
+    letter-spacing: 0.05rem; /* 0.8px */
   }
-  div.box > p {
-    width: 85%;
+
+  .box > p {
+    width: 85%; /* 85% of parent width */
     text-align: center;
-    font-size: 10.5px;
-    line-height: 15px;
+    font-size: 0.85rem; /* 13.6px */
+    line-height: 1.2rem; /* 19.2px */
     color: hsl(224, 23%, 55%);
   }
 
-  div.box > div.plan-box {
-    width: 85%;
-    height: 50px;
+  .plan-box {
+    width: 85%; /* 85% of parent width */
     background-color: hsl(225, 100%, 98%);
     display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    border-radius: 5px;
+    padding: 0.8rem 1rem; /* 12.8px 16px */
+    border-radius: 10px;
   }
-  div.box > div.plan-box > div {
+
+  .plan-box > div {
     display: flex;
-    flex-flow: row nowrap;
     align-items: center;
-    gap: 10px;
+    gap: 0.75rem; /* 12px */
   }
-  div.box > div.plan-box > div > img {
-    width: 30px;
-    height: 30px;
+
+  .plan-box > div > img {
+    width: 35px;
+    height: 35px;
   }
-  div.box > div.plan-box > div > div.info {
+
+  .plan-box .info {
     display: flex;
-    flex-flow: column nowrap;
-    gap: 3px;
+    flex-direction: column;
+    gap: 0.2rem; /* 3.2px */
   }
-  div.box > div.plan-box > div > div.info > span.paln-name {
-    font-size: 9.5px;
-    color: black;
+
+  .plan-name {
+    font-size: 0.8rem; /* 12.8px */
     font-weight: bold;
   }
-  div.box > div.plan-box > div > div.info > span.plan-price {
-    font-size: 9.5px;
+
+  .plan-price {
+    font-size: 0.8rem; /* 12.8px */
     color: hsl(224, 23%, 55%);
   }
-  div.box > div.plan-box > a {
-    font-size: 8px;
+
+  .plan-box > a {
+    font-size: 0.7rem; /* 11.2px */
     font-weight: bold;
     color: hsl(245, 75%, 52%);
     cursor: pointer;
-    transition: all 300ms linear;
-  }
-  div.box > div.plan-box > a:hover {
-    text-decoration: none;
-    color: hsla(245, 75%, 52%, 0.733);
+    text-decoration: underline;
   }
 
-  div.box > button.payment {
+  .plan-box > a:hover {
+    color: hsla(245, 75%, 52%, 0.7);
+  }
+
+  .payment {
     all: unset;
-    width: 85%;
-    height: 30px;
+    width: 85%; /* 85% of parent width */
+    padding: 0.8rem 0; /* 12.8px 0 */
     background-color: hsl(245, 75%, 52%);
     color: white;
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: bold;
+    border-radius: 10px;
     text-align: center;
+    font-size: 0.8rem; /* 12.8px */
+    letter-spacing: 0.05rem; /* 0.8px */
+    font-weight: bold;
     cursor: pointer;
-    transition: all 300ms linear;
-    box-shadow: 0px 5px 15px hsla(245, 75%, 52%, 0.322);
+    box-shadow: 0 5px 15px hsla(245, 75%, 52%, 0.3);
+    transition: background-color 300ms linear;
   }
 
-  div.box > button.payment:hover {
-    background-color: rgba(56, 41, 224, 0.712);
+  .payment:hover {
+    background-color: rgba(56, 41, 224, 0.7);
   }
 
-  div.box > button.cancel {
+  .cancel {
     all: unset;
-    width: 85%;
-    height: 30px;
-    background-color: white;
+    width: 85%; /* 85% of parent width */
+    padding: 0.8rem 0; /* 12.8px 0 */
     color: hsl(224, 23%, 55%);
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: bold;
     text-align: center;
+    font-size: 0.8rem; /* 12.8px */
+    letter-spacing: 0.05rem; /* 0.8px */
+    font-weight: bold;
     cursor: pointer;
-    transition: all 300ms linear;
+    transition: color 300ms linear;
   }
-  div.box > button.cancel:hover {
+
+  .cancel:hover {
     color: black;
   }
 }
-/* desktop */
-@media screen and (min-width: 375px) and (max-width: 1440px) {
+
+/* Desktop Styles */
+@media screen and (min-width: 376px) and (max-width: 1440px) {
   body {
     background-image: url(./images/pattern-background-desktop.svg);
     background-position: top center;
     background-repeat: no-repeat;
     background-size: cover;
   }
-  div.box {
-    width: 225px;
-    height: auto;
+
+  .box {
+    width: 85%; /* 85% of parent width */
+    max-width: 330px;
     background-color: white;
-    border-radius: 10px;
+    border-radius: 15px;
     display: flex;
-    flex-flow: column nowrap;
-    justify-content: start;
+    flex-direction: column;
     align-items: center;
-    gap: 15px;
+    gap: 1rem; /* 16px */
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 5px 5px 15px hsla(224, 23%, 55%, 0.315);
-    padding-bottom: 15px;
+    box-shadow: 0 10px 30px hsla(224, 23%, 55%, 0.2);
+    padding-bottom: 1.5rem; /* 24px */
+    overflow: hidden;
   }
-  div.box > img {
+
+  .box > img {
     width: 100%;
-    border-radius: 10px 10px 0 0;
   }
-  div.box > h1 {
-    width: 80%;
+
+  .box > h1 {
+    width: 80%; /* 80% of parent width */
     text-align: center;
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    font-size: 1.25rem; /* 24px */
+    letter-spacing: 0.05rem; /* 0.8px */
+
+    margin-top: 1rem; /* 16px */
   }
-  div.box > p {
-    width: 80%;
+
+  .box > p {
+    width: 80%; /* 80% of parent width */
     text-align: center;
-    font-size: 9px;
+    font-size: 0.85rem; /* 16px */
+    line-height: 1.25rem; /* 24px */
     color: hsl(224, 23%, 55%);
   }
 
-  div.box > div.plan-box {
-    width: 80%;
-    height: 50px;
+  .plan-box {
+    width: 80%; /* 80% of parent width */
     background-color: hsl(225, 100%, 98%);
     display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    border-radius: 5px;
+    padding: 0.8rem 1rem; /* 12.8px 16px */
+    border-radius: 10px;
   }
-  div.box > div.plan-box > div {
-    display: flex;
-    flex-flow: row nowrap;
-    align-items: center;
 
-    gap: 10px;
-  }
-  div.box > div.plan-box > div > img {
-    width: 25px;
-    height: 25px;
-  }
-  div.box > div.plan-box > div > div.info {
+  .plan-box > div {
     display: flex;
-    flex-flow: column nowrap;
-    gap: 3px;
+    align-items: center;
+    gap: 0.75rem; /* 12px */
   }
-  div.box > div.plan-box > div > div.info > span.paln-name {
-    font-size: 9px;
-    color: black;
+
+  .plan-box > div > img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .plan-box .info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .plan-name {
+    font-size: 0.85rem; /* 16.8px */
     font-weight: bold;
   }
-  div.box > div.plan-box > div > div.info > span.plan-price {
-    font-size: 9px;
+
+  .plan-price {
+    font-size: 0.85rem; /* 15.2px */
     color: hsl(224, 23%, 55%);
   }
-  div.box > div.plan-box > a {
-    font-size: 9px;
+
+  .plan-box > a {
+    font-size: 0.7rem; /* 14.4px */
     font-weight: bold;
     color: hsl(245, 75%, 52%);
     cursor: pointer;
     transition: all 300ms linear;
-  }
-  div.box > div.plan-box > a:hover {
-    text-decoration: none;
-    color: hsla(245, 75%, 52%, 0.733);
+    text-decoration: underline;
   }
 
-  div.box > button.payment {
+  .plan-box > a:hover {
+    color: hsla(245, 75%, 52%, 0.7);
+    text-decoration: none;
+  }
+
+  .payment {
     all: unset;
-    width: 80%;
-    height: 25px;
+    width: 80%; /* 80% of parent width */
+    padding: 0.9rem 0; /* 14.4px 0 */
     background-color: hsl(245, 75%, 52%);
     color: white;
-    border-radius: 5px;
-    font-size: 8px;
-    font-weight: bold;
+    border-radius: 10px;
     text-align: center;
+    font-size: 0.75rem; /* 16px */
+    letter-spacing: 0.05rem; /* 0.8px */
+
+    font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 5px 15px hsla(245, 75%, 52%, 0.3);
     transition: all 300ms linear;
-    box-shadow: 0px 5px 15px hsla(245, 75%, 52%, 0.322);
   }
 
-  div.box > button.payment:hover {
-    background-color: rgba(56, 41, 224, 0.712);
+  .payment:hover {
+    background-color: rgba(56, 41, 224, 0.7);
   }
 
-  div.box > button.cancel {
+  .cancel {
     all: unset;
-    width: 80%;
-    height: 25px;
-    background-color: white;
+    width: 80%; /* 80% of parent width */
+    padding: 0.8rem 0; /* 12.8px 0 */
     color: hsl(224, 23%, 55%);
-    border-radius: 5px;
-    font-size: 8px;
-    font-weight: bold;
     text-align: center;
+    font-size: 0.75rem; /* 16px */
+    letter-spacing: 0.05rem; /* 0.8px */
+
+    font-weight: bold;
     cursor: pointer;
     transition: all 300ms linear;
   }
-  div.box > button.cancel:hover {
+
+  .cancel:hover {
     color: black;
   }
 }
